@@ -17,7 +17,10 @@ into the repositories, so a change here applies everywhere at once.
 
 Every form adds the issue to the Development backlog project (`XibisBV/12`). That needs the person
 opening the issue to have write access to the project, and only works for issues opened through a
-form on github.com: blank issues and issues created through `gh` or the API are not added.
+form on github.com: issues created through `gh` or the API are not added, and need adding by hand.
+
+Blank issues are switched off in `config.yml`, so the chooser offers only the forms. People with
+write access to a repository still see a blank issue option, which skips the backlog as well.
 
 The Security form asks for a severity but cannot set a label from the answer: set the matching
 `severity:*` label during triage. Never paste secrets or working exploit payloads into an issue;
