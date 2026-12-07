@@ -1,8 +1,10 @@
 # .github
 
-Default issue forms for every XibisBV repository that has no `.github/ISSUE_TEMPLATE/` folder of
-its own. GitHub reads them from here when someone opens a new issue; nothing is copied into the
-repositories, so a change here applies everywhere at once.
+Default issue forms and pull request template for every XibisBV repository that has none of its
+own. GitHub reads them from here when someone opens a new issue or pull request; nothing is copied
+into the repositories, so a change here applies everywhere at once.
+
+## Issue forms
 
 | Form      | Issue type | Label         |
 |-----------|------------|---------------|
@@ -18,6 +20,11 @@ form on github.com: blank issues and issues created through `gh` or the API are 
 
 A repository opts out by adding its own `.github/ISSUE_TEMPLATE/` folder; GitHub then ignores
 these defaults for that repository entirely.
+
+## Pull request template
+
+`.github/pull_request_template.md` pre-fills every new pull request description with Why, How,
+Testing and Links. A repository with its own pull request template uses that one instead.
 
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
