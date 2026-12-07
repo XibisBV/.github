@@ -1,0 +1,30 @@
+name: Bug
+description: Something is broken.
+type: Bug
+labels: ["bug"]
+projects: ["XibisBV/12"]
+body:
+  - type: textarea
+    id: broken
+    attributes:
+      label: What's broken
+      description: Observed behavior. Include the error or output if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Only if not already obvious from "What's broken".
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What "fixed" looks like.

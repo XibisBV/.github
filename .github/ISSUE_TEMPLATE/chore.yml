@@ -1,0 +1,25 @@
+name: Chore
+description: Dependency bump, tooling update, routine upkeep.
+type: Task
+labels: ["task"]
+projects: ["XibisBV/12"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing
+      description: Dependency bump, tooling update, routine upkeep.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: "What triggered it: new release, deprecation notice, expiring pin."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What "done" looks like.

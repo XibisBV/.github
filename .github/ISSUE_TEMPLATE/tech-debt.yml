@@ -1,0 +1,25 @@
+name: Tech debt
+description: Something that works but costs us to keep as it is.
+type: Task
+labels: ["tech-debt"]
+projects: ["XibisBV/12"]
+body:
+  - type: textarea
+    id: current
+    attributes:
+      label: Current state
+      description: What exists now and why it's a problem.
+    validations:
+      required: true
+  - type: textarea
+    id: why-now
+    attributes:
+      label: Why now
+      description: The risk or cost of leaving it, or what it's blocking.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What "resolved" looks like.

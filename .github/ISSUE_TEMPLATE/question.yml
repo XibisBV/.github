@@ -1,0 +1,17 @@
+name: Question
+description: Something that needs an answer before work can start.
+labels: ["question"]
+projects: ["XibisBV/12"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The actual question, one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Only what's needed to answer it.
