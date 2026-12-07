@@ -1,0 +1,79 @@
+name: Security
+description: A vulnerability, exposed secret or other security weakness.
+type: Bug
+labels: ["security"]
+projects: ["XibisBV/12"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste secrets, tokens, passwords or working exploit payloads here.** Issues keep
+        their edit history, so removing a value later does not remove it. Say where a secret
+        lives (file, setting, vault) instead of what it is.
+  - type: input
+    id: location
+    attributes:
+      label: Affected component and location
+      description: Project, file, endpoint or stored procedure, as precise as you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Set the matching severity label during triage.
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: actor
+    attributes:
+      label: Who can trigger it
+      options:
+        - Anyone, without logging in
+        - Any logged-in user
+        - A privileged user or admin
+        - Someone with server or repository access
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: weakness
+    attributes:
+      label: What's wrong
+      description: The weakness and how it can be reached. Describe the path, not a ready-to-run payload.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: What an attacker gains, such as data read, data changed, privilege gained or service down.
+    validations:
+      required: true
+  - type: dropdown
+    id: rotate
+    attributes:
+      label: Credentials to rotate
+      description: Is a password, key or token exposed and in need of replacing?
+      options:
+        - "No"
+        - "Yes"
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
+      description: Only if already known.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What "fixed" looks like, including the regression test that keeps it fixed.
