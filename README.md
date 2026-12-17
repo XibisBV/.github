@@ -82,9 +82,10 @@ calling repository's `focus`.
 
 `.github/workflows/secret-scan.yml` is a reusable workflow that runs gitleaks over the working tree
 and over the new commits: a pull request's commits, or on a push the pushed range (from the default
-branch for a new branch). It downloads a pinned gitleaks release and checks it against the published
-checksum, so no gitleaks-action license key is needed. It needs no build, so it suits repositories
-without any CI as well. To upgrade gitleaks, change `GITLEAKS_VERSION` here.
+branch for a new branch, and the whole history after a force push). It downloads a pinned gitleaks
+release and checks it against the published checksum, so no gitleaks-action license key is needed.
+It needs no build, so it suits repositories without any CI as well. To upgrade gitleaks, change
+`GITLEAKS_VERSION` here.
 
 A finding fails the run. A false positive goes in a `.gitleaksignore` in the calling repository,
 by the fingerprint gitleaks prints. A real secret must be rotated: removing it from the code does
