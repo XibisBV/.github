@@ -60,6 +60,7 @@ Offered under Actions, New workflow, in every repository of the organization.
 | `workflow-templates/dotnet-ci`     | `dotnet restore`, `format --verify-no-changes`, Release build, tests     |
 | `workflow-templates/node-ci`       | `npm ci`, then the `format:check`, `lint`, `test:ci` and `build` scripts |
 | `workflow-templates/claude-review` | The shared Claude review on every pull request                           |
+| `workflow-templates/secret-scan`   | The shared gitleaks secret scan on every push and pull request           |
 
 Adjust the copy to the repository: the .NET or Node version, a solution or project path when the
 root holds more than one, or a working directory for a project in a subfolder. The Node template
@@ -76,6 +77,18 @@ It needs the `CLAUDE_CODE_OAUTH_TOKEN` secret, which is set at the organization 
 repositories and passed on by `secrets: inherit`. Because this repository is public, the prompt
 is public too: keep customer names and internal details out of it, and put them in the calling
 repository's `focus`.
+
+## Secret scan
+
+`.github/workflows/secret-scan.yml` is a reusable workflow that runs gitleaks over the working tree
+and, on a pull request, over the commits it adds. It downloads a pinned gitleaks release and
+checks it against the published checksum, so no gitleaks-action license key is needed. It needs
+no build, so it suits repositories without any CI as well. To upgrade gitleaks, change
+`GITLEAKS_VERSION` here.
+
+A finding fails the run. A false positive goes in a `.gitleaksignore` in the calling repository,
+by the fingerprint gitleaks prints. A real secret must be rotated: removing it from the code does
+not remove it from the history.
 
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
