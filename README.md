@@ -51,5 +51,18 @@ Testing and Links. A repository with its own pull request template uses that one
 Each applies to a repository that has no file of the same kind of its own, in its root, `docs/` or
 `.github/` folder.
 
+## Workflow templates
+
+Offered under Actions, New workflow, in every repository of the organization.
+
+| Template                           | Runs                                                                     |
+|------------------------------------|--------------------------------------------------------------------------|
+| `workflow-templates/dotnet-ci`     | `dotnet restore`, `format --verify-no-changes`, Release build, tests     |
+| `workflow-templates/node-ci`       | `npm ci`, then the `format:check`, `lint`, `test:ci` and `build` scripts |
+
+Adjust the copy to the repository: the .NET or Node version, a solution or project path when the
+root holds more than one, or a working directory for a project in a subfolder. The Node template
+expects the four npm scripts to exist.
+
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
