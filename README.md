@@ -1,8 +1,13 @@
 # .github
 
-Default issue forms and pull request template for every XibisBV repository that has none of its
-own. GitHub reads them from here when someone opens a new issue or pull request; nothing is copied
-into the repositories, so a change here applies everywhere at once.
+Organization-wide defaults for every XibisBV repository: issue forms, a pull request template and
+community health files that apply to any repository without its own, workflow templates to start
+CI from, shared Claude review and secret scan workflows, a Dependabot starter, and the
+organization's public profile.
+
+The defaults are read from here; nothing is copied into the repositories, so a change here applies
+everywhere at once. Workflow templates are the exception: they are copied when a repository adds
+one, and later changes here do not reach that copy.
 
 ## Issue forms
 
@@ -33,6 +38,18 @@ these defaults for that repository entirely.
 
 `.github/pull_request_template.md` pre-fills every new pull request description with Why, How,
 Testing and Links. A repository with its own pull request template uses that one instead.
+
+## Community health files
+
+| File                         | Covers                                                   |
+|------------------------------|----------------------------------------------------------|
+| `.github/CONTRIBUTING.md`    | Issue to branch to pull request, commits, tests and docs |
+| `.github/SECURITY.md`        | Reporting a vulnerability through the Security form      |
+| `.github/SUPPORT.md`         | Where to get help on a repository                        |
+| `.github/CODE_OF_CONDUCT.md` | Contributor Covenant 2.1, reported to the README owner   |
+
+Each applies to a repository that has no file of the same kind of its own, in its root, `docs/` or
+`.github/` folder.
 
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
