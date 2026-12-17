@@ -104,5 +104,9 @@ repository does not use, and point `directory` at the folder holding the solutio
 checksum-verified actionlint over the workflows and workflow templates on every push and pull
 request.
 
+## Organization profile
+
+`profile/README.md` is shown on the organization's public GitHub page.
+
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
