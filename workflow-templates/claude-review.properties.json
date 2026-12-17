@@ -1,0 +1,5 @@
+{
+  "name": "Claude review",
+  "description": "Reviews every pull request with Claude, using the organization's shared review rules plus an optional project-specific focus.",
+  "iconName": "octicon code-review"
+}

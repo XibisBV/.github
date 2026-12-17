@@ -1,0 +1,19 @@
+name: Claude review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  review:
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    uses: XibisBV/.github/.github/workflows/claude-review.yml@main
+    secrets: inherit
+    with:
+      focus: |
+        Project-specific focus: replace this paragraph with what reviewers
+        of this repository should check beyond the shared rules, or remove
+        the whole `with:` block.

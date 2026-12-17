@@ -59,10 +59,23 @@ Offered under Actions, New workflow, in every repository of the organization.
 |------------------------------------|--------------------------------------------------------------------------|
 | `workflow-templates/dotnet-ci`     | `dotnet restore`, `format --verify-no-changes`, Release build, tests     |
 | `workflow-templates/node-ci`       | `npm ci`, then the `format:check`, `lint`, `test:ci` and `build` scripts |
+| `workflow-templates/claude-review` | The shared Claude review on every pull request                           |
 
 Adjust the copy to the repository: the .NET or Node version, a solution or project path when the
 root holds more than one, or a working directory for a project in a subfolder. The Node template
 expects the four npm scripts to exist.
+
+## Claude review
+
+`.github/workflows/claude-review.yml` is a reusable workflow holding the shared review prompt. A
+repository calls it with the `claude-review` template, which is a few lines long, so a change to
+the prompt here reaches every repository on its next pull request. The optional `focus` input adds
+project-specific rules to the shared ones.
+
+It needs the `CLAUDE_CODE_OAUTH_TOKEN` secret, which is set at the organization level for private
+repositories and passed on by `secrets: inherit`. Because this repository is public, the prompt
+is public too: keep customer names and internal details out of it, and put them in the calling
+repository's `focus`.
 
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
