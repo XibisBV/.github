@@ -74,9 +74,9 @@ the prompt here reaches every repository on its next pull request. The optional 
 project-specific rules to the shared ones.
 
 It needs the `CLAUDE_CODE_OAUTH_TOKEN` secret, which is set at the organization level for private
-repositories and passed on by `secrets: inherit`. Because this repository is public, the prompt
-is public too: keep customer names and internal details out of it, and put them in the calling
-repository's `focus`.
+repositories; the caller passes only that secret, by name. Because this repository is public, the
+prompt is public too: keep customer names and internal details out of it, and put them in the
+calling repository's `focus`.
 
 ## Secret scan
 

@@ -11,7 +11,8 @@ jobs:
       pull-requests: write
       id-token: write
     uses: XibisBV/.github/.github/workflows/claude-review.yml@main
-    secrets: inherit
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       focus: |
         Project-specific focus: replace this paragraph with what reviewers
