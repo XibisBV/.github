@@ -90,5 +90,13 @@ A finding fails the run. A false positive goes in a `.gitleaksignore` in the cal
 by the fingerprint gitleaks prints. A real secret must be rotated: removing it from the code does
 not remove it from the history.
 
+## Dependabot
+
+GitHub cannot apply a `dependabot.yml` from here, so `templates/dependabot.yml` is a starter to
+copy to `.github/dependabot.yml` in a repository. It checks NuGet, npm and GitHub Actions weekly
+and groups minor and patch updates into one pull request per ecosystem. Remove the ecosystems the
+repository does not use, and point `directory` at the folder holding the solution or
+`package.json` when that is not the root.
+
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
