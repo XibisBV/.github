@@ -98,5 +98,11 @@ and groups minor and patch updates into one pull request per ecosystem. Remove t
 repository does not use, and point `directory` at the folder holding the solution or
 `package.json` when that is not the root.
 
+## Linting this repository
+
+`.github/workflows/lint.yml` runs `yamllint --strict` (configured in `.yamllint.yml`) and a pinned,
+checksum-verified actionlint over the workflows and workflow templates on every push and pull
+request.
+
 This repository is public, as GitHub requires for default files. Keep it free of customer names
 and internal details.
